@@ -88,6 +88,8 @@ noremap <leader>N :action QuickList.Stuff<CR>
 
 noremap <leader>o :action GotoFile<CR>
 
+noremap <leader>P :action ActivateGitHubCopilotChatToolWindow<CR>
+
 noremap <leader>q :action QuickJavaDoc<CR>
 noremap <leader>Q :action HideAllWindows<CR>
 

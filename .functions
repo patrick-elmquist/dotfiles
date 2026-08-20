@@ -5,11 +5,11 @@
 #
 # Example: abs image.png
 # -------------------------------------------------
-fun abs-path() {
+abs-path() {
     echo "$(pwd)/$1"
 }
 
-fun commit() {
+commit() {
     if [ $# -eq 0 ]; then
         // assumed to be in the middle of a merge
         git commit
@@ -19,9 +19,10 @@ fun commit() {
     fi
 }
 
-fun diffall() {
-    git add -u
-    git diff --cached
+diffall() {
+    # git add -u
+    # git diff --cached
+    git diff HEAD
 }
 
 # -------------------------------------------------
@@ -29,7 +30,7 @@ fun diffall() {
 #
 # Example: is-vim
 # -------------------------------------------------
-fun is-vim(){
+is-vim(){
     is_vim="$(env | grep VIMRUNTIME)"
     if [ -z "$is_vim" ]; then
         echo "No"
@@ -45,7 +46,7 @@ fun is-vim(){
 #
 # Example: tileh before.png after.png
 # -------------------------------------------------
-fun tileh() {
+tileh() {
     filename="tile.png"
     case $# in
         2) pattern="2x1" ;;
@@ -74,7 +75,7 @@ fun tileh() {
 #
 # Example: tilev before.png after.png
 # -------------------------------------------------
-fun tilev() {
+tilev() {
     filename="tile.png"
     case $# in
         2) pattern="1x2" ;;
@@ -97,34 +98,6 @@ fun tilev() {
 }
 
 # -------------------------------------------------
-# Extract the given archive
-#
-# $1 - the archive
-#
-# Example: extract archive.zip
-# -------------------------------------------------
-fun extract() {
-    if [ -f $1 ] ; then
-        case $1 in
-            *.tar.bz2)  tar xvjf $1   ;;
-            *.tar.gz)   tar xvzf $1   ;;
-            *.bz2)      bunzip2 $1    ;;
-            *.rar)      unrar x $1    ;;
-            *.gz)       gunzip $1     ;;
-            *.tar)      tar xvf $1    ;;
-            *.tbz2)     tar xvjf $1   ;;
-            *.tgz)      tar xvzf $1   ;;
-            *.zip)      unzip $1      ;;
-            *.Z)        uncompress $1 ;;
-            *.7z)       7z x $1       ;;
-            *)          echo "don't know how to extract '$1'..." ;;
-        esac
-    else
-        echo "'$1' is not a valid file!"
-    fi
-}
-
-# -------------------------------------------------
 # Create a .gif of the given .mp4 file
 # Based on this Giphy article:
 # https://engineering.giphy.com/how-to-make-gifs-with-ffmpeg/
@@ -136,7 +109,7 @@ fun extract() {
 #
 # Example: gifit recording.mp4 output 650 95
 # -------------------------------------------------
-fun gifit() {
+gifit() {
 
     in="${1?"Need an input file"}"
     filename=${2:-"output"}
@@ -160,7 +133,7 @@ fun gifit() {
     qlmanage -p "$gif"
 }
 
-fun gifit2() {
+gifit2() {
     in="${1?"Need an input file"}"
     filename=${2:-"output"}
     video="$filename-temp.mkv"
@@ -186,13 +159,13 @@ fun gifit2() {
     qlmanage -p "$gif"
 }
 
-fun adb-gif() {
+adb-gif() {
     input="${1?"Need an input file"}"
     adb-rec "$input"
     gifit "$input.mp4" "$input-out" 2110 80
 }
 
-fun screen-gif() {
+screen-gif() {
     input="${1?"Need an input file"}"
     gifit2 "$input" "$input-out" "$2" "$3" "$4"
 }
@@ -205,7 +178,7 @@ fun screen-gif() {
 #
 # Example: loop 5 echo "Something"
 # -------------------------------------------------
-fun loop() {
+loop() {
     for i in $(seq 1 $1); do
         eval "${@:2}"
         sleep 0.15
@@ -233,7 +206,7 @@ fun loop() {
 # To override with specific tags:
 #   generic-new-feature "ABCD-$@"
 # -------------------------------------------------
-fun generic-new-feature() {
+generic-new-feature() {
     if [[ `git status --porcelain` ]]; then
         echo "Commit changes before running..."
     else
@@ -274,7 +247,7 @@ fun generic-new-feature() {
 # To override with specific tags:
 #   generic-to-feature "ABCD-$@"
 # -------------------------------------------------
-fun generic-to-feature() {
+generic-to-feature() {
     if [[ `git status --porcelain` ]]; then
         echo "Commit changes before running..."
     else
@@ -303,7 +276,7 @@ fun generic-to-feature() {
 # Example:
 # retrigger-ci
 # -------------------------------------------------
-fun retrigger-ci() {
+retrigger-ci() {
     git commit -m "Retrigger CI" --allow-empty
     git push
 }
@@ -319,7 +292,7 @@ fun retrigger-ci() {
 #
 # Example: cap before.png
 # -------------------------------------------------
-fun cap() {
+cap() {
     filename="${1:-screenshot.png}"
 
     case $filename in
@@ -333,7 +306,7 @@ fun cap() {
     yoink "$filename"
 }
 
-fun cap-legacy() {
+cap-legacy() {
     filename="${1:-screenshot.png}"
 
     case $filename in
@@ -359,7 +332,7 @@ fun cap-legacy() {
 #
 # Example: dump-view-hierarchy dump
 # -------------------------------------------------
-fun dump-view-hierarchy() {
+dump-view-hierarchy() {
     filename=${1:-"view-hierarchy"}
     filename="$filename.xml"
 
@@ -391,7 +364,7 @@ BACK=4
 #
 # Example: adb-generic-login user@email.com Pa$$word
 # -------------------------------------------------
-fun adb-generic-login() {
+adb-generic-login() {
     adb-text "$1"
     sleep 0.2
 
@@ -415,7 +388,7 @@ fun adb-generic-login() {
 #
 # Example: adb-generic-login-double user@email.com Pa$$word
 # -------------------------------------------------
-fun adb-generic-login-double() {
+adb-generic-login-double() {
     adb-text "$1"
     sleep 0.2
 
@@ -436,7 +409,7 @@ fun adb-generic-login-double() {
 #
 # Example: adb_poke_system_properties
 # -------------------------------------------------
-fun adb_poke_system_properties() {
+adb_poke_system_properties() {
     # Poke SystemProperties for the change to have effect
     SYSPROPS_TRANSACTION=1599295570
     adb shell service call activity "$SYSPROPS_TRANSACTION" &>/dev/null
@@ -449,7 +422,7 @@ fun adb_poke_system_properties() {
 #
 # Example: adb-stylus 0
 # -------------------------------------------------
-fun adb-stylus() {
+adb-stylus() {
     adb shell settings put secure stylus_handwriting_enabled "${1:-0}"
     adb_poke_system_properties
 }
@@ -462,7 +435,7 @@ fun adb-stylus() {
 #
 # Example: adb-layout-bounds true
 # -------------------------------------------------
-fun adb-layout-bounds() {
+adb-layout-bounds() {
     adb shell setprop debug.layout "${1:-true}"
     adb_poke_system_properties
 }
@@ -475,7 +448,7 @@ fun adb-layout-bounds() {
 #
 # Example: adb-layout-bounds true
 # -------------------------------------------------
-fun adb-animations() {
+adb-animations() {
     value="${1:-1.0}"
     adb shell settings put global window_animation_scale "$value"
     adb shell settings put global transition_animation_scale "$value"
@@ -490,7 +463,7 @@ fun adb-animations() {
 #
 # Example: adb-overdraw show
 # -------------------------------------------------
-fun adb-overdraw() {
+adb-overdraw() {
     adb shell setprop debug.hwui.overdraw "${1:-show}"
     adb_poke_system_properties
 }
@@ -503,7 +476,7 @@ fun adb-overdraw() {
 #
 # Example: adb-show-touches 1
 # -------------------------------------------------
-fun adb-show-touches() {
+adb-show-touches() {
     adb shell settings put system show_touches "${1:-1}"
     adb_poke_system_properties
 }
@@ -516,7 +489,7 @@ fun adb-show-touches() {
 #
 # Example: adb-darkmode yes
 # -------------------------------------------------
-fun adb-darkmode() {
+adb-darkmode() {
     adb shell cmd uimode night "${1:-yes}"
 }
 
@@ -528,7 +501,7 @@ fun adb-darkmode() {
 #
 # Example: adb-navigation-gesture enable
 # -------------------------------------------------
-fun adb-navigation-gesture() {
+adb-navigation-gesture() {
     adb shell cmd overlay "${1:-enable}" com.android.internal.systemui.navbar.gestural
 }
 
@@ -540,7 +513,7 @@ fun adb-navigation-gesture() {
 #
 # Example: adb-navigation-threebutton enable
 # -------------------------------------------------
-fun adb-navigation-threebutton() {
+adb-navigation-threebutton() {
     adb shell cmd overlay "${1:-enable}" com.android.internal.systemui.navbar.threebutton
 }
 
@@ -552,7 +525,7 @@ fun adb-navigation-threebutton() {
 #
 # Example: adb-hwui visual_bars
 # -------------------------------------------------
-fun adb-hwui() {
+adb-hwui() {
     adb shell setprop debug.hwui.profile "${1:-visual_bars}"
     adb_poke_system_properties
 }
@@ -564,7 +537,7 @@ fun adb-hwui() {
 #
 # Example: adb-text This is my "input"
 # -------------------------------------------------
-fun adb-text() {
+adb-text() {
     text=$(printf '%s%%s' ${@})  # concatenate and replace spaces with %s
     text=${text%%%s}  # remove the trailing %s
     text=${text//\'/\\\'}  # escape single quotes
@@ -580,7 +553,7 @@ fun adb-text() {
 #
 # Example: adb-text-enter This is my "input"
 # -------------------------------------------------
-fun adb-text-enter() {
+adb-text-enter() {
     adb-text $@ && adb-key ENTER
 }
 
@@ -591,7 +564,7 @@ fun adb-text-enter() {
 #
 # Example: adb-key 67
 # -------------------------------------------------
-fun adb-key() {
+adb-key() {
     adb shell input keyevent "$1"
 }
 
@@ -606,7 +579,7 @@ fun adb-key() {
 #
 # Example: adbkey-dpad
 # -------------------------------------------------
-fun adb-dpad() {
+adb-dpad() {
     echo "Starting a DPAD session, press Q or ESC to stop..."
     echo "Navigation:"
     echo "<HJKL> to move left,down,up,right"
@@ -634,7 +607,7 @@ fun adb-dpad() {
 #
 # Example: adb-rec name
 # -------------------------------------------------
-fun adb-rec() {
+adb-rec() {
     # TODO as this no longer works on the OnePlus device
     #      should perhaps consider rewriting with scrcpy
     #        scrcpy --record outfile.mp4
@@ -668,7 +641,7 @@ fun adb-rec() {
 #
 # Example: adb-talk on
 # -------------------------------------------------
-fun adb-talk() {
+adb-talk() {
     if [[ "$1" == "on" ]]; then
         adb shell settings put secure enabled_accessibility_services com.google.android.marvin.talkback/com.google.android.marvin.talkback.TalkBackService
         adb shell settings put secure touch_exploration_enabled 1
@@ -687,7 +660,7 @@ fun adb-talk() {
 #
 # Example: capso
 # -------------------------------------------------
-fun capso() {
+capso() {
     open "$LOCAL_CAPTURES_HOME"
 }
 
@@ -696,7 +669,7 @@ fun capso() {
 #
 # Example: capsf
 # -------------------------------------------------
-fun capsf() {
+capsf() {
     cd "$LOCAL_CAPTURES_HOME"
 }
 
@@ -705,13 +678,13 @@ fun capsf() {
 #
 # Example: caps some_filename
 # -------------------------------------------------
-fun caps() {
+caps() {
     pushd "$LOCAL_CAPTURES_HOME" > /dev/null
     cap "$@"
     popd > /dev/null
 }
 
-fun caps-legacy() {
+caps-legacy() {
     pushd "$LOCAL_CAPTURES_HOME" > /dev/null
     cap-legacy "$@"
     popd > /dev/null
@@ -723,7 +696,7 @@ fun caps-legacy() {
 #
 # Example: capstile 1.png 2.png
 # -------------------------------------------------
-fun capstile() {
+capstile() {
     pushd "$LOCAL_CAPTURES_HOME" > /dev/null
     tileh "$@"
     popd > /dev/null
@@ -735,7 +708,7 @@ fun capstile() {
 #
 # Example: capstilev 1.png 2.png
 # -------------------------------------------------
-fun capstilev() {
+capstilev() {
     pushd "$LOCAL_CAPTURES_HOME" > /dev/null
     tilev "$@"
     popd > /dev/null
