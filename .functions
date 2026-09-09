@@ -655,6 +655,24 @@ adb-talk() {
     fi
 }
 
+
+# -------------------------------------------------
+# Toggle airplane mode on/off
+#
+# Example: adb-airplane
+# -------------------------------------------------
+adb-airplane() { 
+    current_state=$(adb shell settings get global airplane_mode_on | tr -d '\r')
+
+    if [ "$current_state" = "1" ]; then
+        echo "Disabling Airplane Mode..."
+        adb shell cmd connectivity airplane-mode disable
+    else
+        echo "Enabling Airplane Mode..."
+        adb shell cmd connectivity airplane-mode enable
+    fi
+}
+
 # -------------------------------------------------
 # Open LOCAL_CAPTURES_HOME folder in Finder
 #
