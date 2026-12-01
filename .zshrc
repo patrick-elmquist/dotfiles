@@ -90,3 +90,18 @@ eval "$(starship init zsh)"
 
 # Created by `pipx` on 2025-02-05 13:37:46
 export PATH="$PATH:/Users/patrick.elmquist1/.local/bin"
+
+# >>> android autocomplete >>>
+#compdef android
+
+_android_complete() {
+    local -a completions
+    local output
+    output=$(android --complete "${words[@]:1:$CURRENT-1}" 2>/dev/null)
+    if [[ -n "$output" ]]; then
+        completions=(${(z)output})
+        compadd -a completions
+    fi
+}
+compdef _android_complete android
+# <<< android autocomplete <<<

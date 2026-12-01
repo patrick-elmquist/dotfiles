@@ -9,6 +9,11 @@ abs-path() {
     echo "$(pwd)/$1"
 }
 
+gco() {
+  local branch
+  branch=$(git branch --sort=-committerdate | fzf --query="$*" --height=20% --info=inline) && git checkout "${branch##* }"
+}
+
 commit() {
     if [ $# -eq 0 ]; then
         // assumed to be in the middle of a merge
@@ -218,6 +223,44 @@ generic-new-feature() {
         branch_name="$jira-$args"
 
         git checkout origin/main -b "$branch_name"
+
+        title="$jira ${@:2}"
+        content="Jira: $jira"
+        git commit --allow-empty -m "$title" -m "$content"
+    fi
+}
+
+# -------------------------------------------------
+# Create a new branch from the current in the following format:
+#   ABCD-XXXX-Feature_description
+#
+# $1 - JIRA issue number ABCD-XXXX
+# $2 - Issue description
+#
+# Example #1:
+# generic-new-feature ABCD-1337 A good description
+# Branch: ABCD-1337_A_good_description
+#
+# Prepopulates the branch with an empty commit
+# with the following message:
+# ABCD-XXXX A good description
+#
+# Jira: ABCD-XXXX
+#
+# Example #2:
+# To override with specific tags:
+#   generic-sub-feature "ABCD-$@"
+# -------------------------------------------------
+generic-sub-feature() {
+    if [[ $(git status --porcelain) ]]; then
+        echo "Commit changes before running..."
+    else
+        jira="${1?"Need a Jira number"}"
+
+        args=$(printf '%s_' "${@:2}" | sed 's/.$//')
+        branch_name="$jira-$args"
+
+        git checkout -b "$branch_name"
 
         title="$jira ${@:2}"
         content="Jira: $jira"

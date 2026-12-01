@@ -7,6 +7,8 @@
 [alias]
     ac = commit -a --amend --no-edit
     acm = commit -a --amend --verbose --allow-empty
+    diff-branch = "!git diff $(git reflog show --no-abbrev-commit $(git branch --show-current) | awk 'END {print $1}')^..HEAD"
+    db = diff-branch
     cam = commit -am
     com = checkout origin/master
     dom = diff origin/master
