@@ -2,7 +2,7 @@ tap "gdubw/gng"
 tap "holgerbrandl/tap", trusted: true
 tap "osx-cross/arm", trusted: true
 tap "osx-cross/avr", trusted: true
-tap "qmk/qmk"
+tap "qmk/qmk", trusted: { formulae: ["hid_bootloader_cli", "mdloader"] }
 tap "static-var/tap", trusted: true
 # Atmel AVR MCU programmer
 brew "avrdude"
@@ -20,18 +20,26 @@ brew "cloc"
 brew "dfu-programmer"
 # USB programmer
 brew "dfu-util"
+# Convert text between DOS, UNIX, and Mac formats
+brew "dos2unix"
 # Play, record, convert, and stream select audio and video codecs
 brew "ffmpeg"
 # Implementation of the Unicode BiDi algorithm
 brew "fribidi"
 # Command-line fuzzy finder written in Go
 brew "fzf"
+# GitHub command-line tool
+brew "gh"
 # Distributed revision control system
 brew "git"
+# Syntax-highlighting pager for git and diff output
+brew "git-delta"
 # GNU multiple precision arithmetic library
 brew "gmp"
 # Profiling and benchmarking tool for Gradle builds
 brew "gradle-profiler"
+# Graph visualization software from AT&T and Bell Labs
+brew "graphviz"
 # C/C++ and Java libraries for Unicode and globalization
 brew "icu4c@77"
 # Tools and libraries to manipulate images in select formats
@@ -58,6 +66,8 @@ brew "pillow"
 brew "pipx"
 # Interpreted, interactive, object-oriented programming language
 brew "python@3.13"
+# Search tool like grep and The Silver Searcher
+brew "ripgrep"
 # Cross-shell prompt for astronauts
 brew "starship"
 # Version control system designed to be a better CVS
@@ -84,6 +94,7 @@ cask "bluesnooze"
 cask "copilot-cli"
 # Voice and text chat software
 cask "discord"
+# Monospaced typeface for Latin, Greek and Cyrillic
 cask "font-roboto-mono"
 # Utility to hide menu bar items
 cask "hiddenbar"
