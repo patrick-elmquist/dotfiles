@@ -25,9 +25,11 @@ set multiple-cursors            "
 set functextobj                 " Commands: am, aM, im
 set classtextobj                " Commands: ac
 set textobj-entire              " Commands: ae, ie
-Plug 'tpope/vim-abolish'        " crs snake_case, crm/crp MixedCase/PascalCase, crc camelCase, cru/crU UPPER_SNAKE, cr-/crk kebab-case, cr. dot.case, cr<Space> space case, crt Title Case)
-Plug 'kshenoy/vim-signature'    " Toggle marks with 'm' and jump to them with '' or ``
-Plug 'YankRing.vim'             " C-P and C-N to cycle through the yank history
+
+Plug 'tpope/vim-abolish'            " crs snake_case, crm/crp MixedCase/PascalCase, crc camelCase, cru/crU UPPER_SNAKE, cr-/crk kebab-case, cr. dot.case, cr<Space> space case, crt Title Case)
+Plug 'kshenoy/vim-signature'        " Toggle marks with 'm' and jump to them with '' or ``
+Plug 'YankRing.vim'                 " C-P and C-N to cycle through the yank history
+Plug 'terryma/vim-expand-region' 
 
 nmap <C-n> <Plug>NextWholeOccurrence
 xmap <C-n> <Plug>NextWholeOccurrence

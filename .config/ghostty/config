@@ -28,10 +28,14 @@ macos-window-shadow = true
 
 # Themes
 # theme = Rose Pine Dawn
-# theme = ChallengerDeep
 # theme = Duotone Dark
 theme = Matrix
 theme = Tokyonight Night
+theme = Aztec Sunset
+theme = base16-icy
+theme = Aurora Drift
+theme = Challenger Deep
+
 # theme = Solarized Osaka Night
 # theme = Neon
 # theme = Lovelace
